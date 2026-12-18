@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  devise :database_authenticatable, :validatable
+  devise :database_authenticatable, :registerable, :validatable
 
   enum :role, { customer: 0, admin: 1 }
 
