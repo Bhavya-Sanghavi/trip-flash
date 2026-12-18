@@ -1,0 +1,39 @@
+<div class="max-w-md mx-auto mt-12 p-8 bg-white rounded-lg shadow">
+  <h1 class="text-2xl font-bold text-center mb-6">
+    Create an account
+  </h1>
+
+  <% if resource.errors.any? %>
+    <div class="bg-red-50 text-red-600 p-4 rounded-md mb-4">
+      <% resource.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form_with model: resource, scope: resource_name, url: user_registration_path,
+    data: { turbo: false }, class: "space-y-4" do |form| %>
+
+    <div>
+      <%= form.label :name, class: "block font-medium mb-1" %>
+      <%= form.text_field :name, autofocus: true, autocomplete: "name", class: "w-full border border-gray-300 rounded-md p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :email, class: "block font-medium mb-1" %>
+      <%= form.email_field :email, autocomplete: "email", class: "w-full border border-gray-300 rounded-md p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :password, class: "block font-medium mb-1" %>
+      <%= form.password_field :password, autocomplete: "new-password", class: "w-full border border-gray-300 rounded-md p-2" %>
+    </div>
+
+    <div>
+      <%= form.label :password_confirmation, class: "block font-medium mb-1" %>
+      <%= form.password_field :password_confirmation, autocomplete: "new-password", class: "w-full border border-gray-300 rounded-md p-2" %>
+    </div>
+
+    <%= form.submit "Sign up", class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded-md cursor-pointer" %>
+  <% end %>
+</div>
