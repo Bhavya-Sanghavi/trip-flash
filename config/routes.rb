@@ -4,6 +4,13 @@ Rails.application.routes.draw do
   devise_scope :user do
     get 'users/sign_up', to: 'users/registrations#new', as: :new_user_registration
     post 'users', to: 'users/registrations#create', as: :user_registration
+
+    get 'users/confirmation/new', to: 'users/confirmations#new', as: :new_user_confirmation
+    get 'users/confirmation', to: 'users/confirmations#show', as: :user_confirmation
+    post 'users/confirmation', to: 'users/confirmations#create'
+
+    get 'users/confirmation/pending', to: 'users/confirmations#pending', as: :pending_user_confirmation
+    post 'users/confirmation/resend', to: 'users/confirmations#resend', as: :resend_user_confirmation
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
